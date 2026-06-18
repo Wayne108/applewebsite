@@ -1,0 +1,142 @@
+/* 清除預設邊距，並設定全網頁字體 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #1d1d1f;
+}
+
+/* 導覽列外殼：固定在頂部、設定高度與背景色 */
+.navbar {
+    width: 100%;
+    height: 44px;
+    background-color: rgba(22, 22, 23, 0.8); /* 蘋果官網經典的深灰色 */
+    backdrop-filter: blur(20px); /* 超質感的毛玻璃模糊效果 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+}
+/* 導覽列內部：讓選單水平排列並置中 */
+.nav-content {
+    max-width: 1024px; /* 限定最大寬度 */
+    margin: 0 auto; /* 左右自動留白，達到置中效果 */
+    height: 100%;
+    display: flex;
+    justify-content: space-between; /* 讓每個連結之間平均分配空間 */
+    align-items: center; /* 上下垂直置中 */
+    padding: 0 22px;
+}
+/* 導覽列超連結字體樣式 */
+.nav-content a {
+    color: #f5f5f7; /* 淺白灰色 */
+    text-decoration: none; /* 去掉超連結的底線 */
+    font-size: 12px;
+    opacity: 0.8; /* 讓文字帶有一點透明度 */
+    transition: opacity 0.3s ease; /* 讓顏色變化時有平滑的漸變效果 */
+}
+
+/* 當滑鼠游標移到連結上時 */
+.nav-content a:hover {
+    opacity: 1; /* 文字變亮 */
+}
+/* 主要內容區：往下推 80 像素，避開導覽列，並設定置中最大寬度 */
+.container {
+    max-width: 1100px;
+    margin: 80px auto 0 auto;
+    padding: 0 22px;
+    text-align: center;
+}
+
+/* 大標題樣式 */
+.main-title {
+    font-size: 40px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    color: #1d1d1f;
+}
+/* 三欄網格：將空間平分為 3 等份，且卡片之間保持 24 像素的間距 */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 20px;
+}
+/* 產品卡片單個樣式 */
+.product-card {
+    background-color: #f5f5f7; /* 蘋果招牌淺灰色 */
+    border-radius: 18px; /* 漂亮的圓角 */
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column; /* 讓卡片內部的文字從上到下排列 */
+    align-items: center; /* 內部元素全部水平置中 */
+}
+
+/* 暫時的圖片位置樣式 */
+.image-placeholder {
+    width: 100%;
+    height: 200px;
+    background-color: #e8e8ed;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #86868b;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+/* 卡片標題與顏色文字 */
+.product-card h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.colors {
+    font-size: 12px;
+    color: #86868b;
+    margin-bottom: 15px;
+}
+.description {
+    font-size: 14px;
+    color: #1d1d1f;
+    min-height: 44px; /* 固定高度，確保文字兩行時卡片一樣高 */
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+.price {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* 藍色按鈕超連結 */
+.actions a {
+    text-decoration: none;
+    font-size: 14px;
+    color: #0066cc; /* 蘋果經典藍色 */
+    margin: 0 10px;
+}
+.actions a:hover {
+    text-decoration: underline; /* 滑鼠移過去出現底線 */
+}
+/* 控制圖片外殼的空間與上下間距 */
+.product-image {
+    width: 100%;
+    height: 220px; /* 固定高度，讓三張圖對齊 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* 確保手機圖片能夠完美適應外殼，不超出邊界 */
+.product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* 保持圖片比例縮放 */
+}
